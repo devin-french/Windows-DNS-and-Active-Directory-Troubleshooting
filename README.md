@@ -40,7 +40,7 @@ flowchart LR
 
 On DC-1, I reviewed IP configuration and Active Directory domain information using `ipconfig /all` and `Get-ADDomain`.
 
-![Verify domain controller baseline](screenshots/01-dc1-network-and-active-directory-baseline.png)
+![Verify domain controller baseline](/01-dc1-network-and-active-directory-baseline.png)
 
 ---
 
@@ -48,7 +48,7 @@ On DC-1, I reviewed IP configuration and Active Directory domain information usi
 
 I used `Get-Service DNS` to confirm the DNS Server service was running.
 
-![Verify DNS service](screenshots/02-dc1-dns-service-running.png)
+![Verify DNS service](/02-dc1-dns-service-running.png)
 
 ---
 
@@ -56,7 +56,7 @@ I used `Get-Service DNS` to confirm the DNS Server service was running.
 
 On Client-1, I verified that the Finance share and its test document could be opened before introducing the fault.
 
-![Confirm baseline Finance access](screenshots/03-client-finance-file-access-baseline.png)
+![Confirm baseline Finance access](/03-client-finance-file-access-baseline.png)
 
 ---
 
@@ -64,7 +64,7 @@ On Client-1, I verified that the Finance share and its test document could be op
 
 `Test-ComputerSecureChannel -Verbose` returned `True`, establishing a healthy baseline.
 
-![Test the computer secure channel](screenshots/04-client-domain-secure-channel-healthy.png)
+![Test the computer secure channel](/04-client-domain-secure-channel-healthy.png)
 
 ---
 
@@ -72,7 +72,7 @@ On Client-1, I verified that the Finance share and its test document could be op
 
 I reviewed the IPv4 DNS configuration on DC-1, including its loopback DNS setting.
 
-![Inspect domain controller IPv4 settings](screenshots/05-dc1-ipv4-dns-settings.png)
+![Inspect domain controller IPv4 settings](/05-dc1-ipv4-dns-settings.png)
 
 ---
 
@@ -80,7 +80,7 @@ I reviewed the IPv4 DNS configuration on DC-1, including its loopback DNS settin
 
 I captured a second view of the domain controller DNS configuration before changing the client.
 
-![Recheck domain controller DNS settings](screenshots/06-dc1-ipv4-dns-settings-recheck.png)
+![Recheck domain controller DNS settings](/06-dc1-ipv4-dns-settings-recheck.png)
 
 ---
 
@@ -88,7 +88,7 @@ I captured a second view of the domain controller DNS configuration before chang
 
 I used `Get-DnsClientServerAddress -AddressFamily IPv4` to identify the internal DNS server configured on Client-1.
 
-![Record client DNS configuration](screenshots/07-client-dns-server-baseline.png)
+![Record client DNS configuration](/07-client-dns-server-baseline.png)
 
 ---
 
@@ -96,7 +96,7 @@ I used `Get-DnsClientServerAddress -AddressFamily IPv4` to identify the internal
 
 I changed the client Ethernet adapter to a public DNS resolver using `Set-DnsClientServerAddress`. This simulated an incorrect DNS configuration on a domain-joined workstation.
 
-![Simulate incorrect client DNS](screenshots/08-client-dns-changed-to-public-resolver.png)
+![Simulate incorrect client DNS](/08-client-dns-changed-to-public-resolver.png)
 
 ---
 
@@ -104,7 +104,7 @@ I changed the client Ethernet adapter to a public DNS resolver using `Set-DnsCli
 
 After flushing the DNS cache, I used `nslookup` to query the domain and its LDAP SRV record. The public resolver did not return the internal AD service record. I also initiated an SMB connectivity test.
 
-![Investigate failed domain discovery](screenshots/09-dns-srv-lookup-failure-and-smb-test.png)
+![Investigate failed domain discovery](/09-dns-srv-lookup-failure-and-smb-test.png)
 
 ---
 
@@ -112,7 +112,7 @@ After flushing the DNS cache, I used `nslookup` to query the domain and its LDAP
 
 `Test-NetConnection` to the domain controller on TCP port 445 returned `TcpTestSucceeded: True`. This showed that the SMB port was reachable despite the DNS discovery issue; it did not by itself prove that authentication or share permissions worked.
 
-![Isolate TCP connectivity](screenshots/10-smb-port-445-connectivity-confirmed.png)
+![Isolate TCP connectivity](/10-smb-port-445-connectivity-confirmed.png)
 
 ---
 
@@ -120,7 +120,7 @@ After flushing the DNS cache, I used `nslookup` to query the domain and its LDAP
 
 I changed the client DNS server back to the domain controller address.
 
-![Restore internal DNS](screenshots/11-restore-client-domain-controller-dns.png)
+![Restore internal DNS](/11-restore-client-domain-controller-dns.png)
 
 ---
 
@@ -128,7 +128,7 @@ I changed the client DNS server back to the domain controller address.
 
 After flushing the DNS cache, the internal LDAP SRV lookup succeeded. However, the initial secure channel test still returned `False`, so further verification was necessary.
 
-![Retest DNS and secure channel](screenshots/12-dns-srv-resolution-restored-secure-channel-fails.png)
+![Retest DNS and secure channel](/12-dns-srv-resolution-restored-secure-channel-fails.png)
 
 ---
 
@@ -136,7 +136,7 @@ After flushing the DNS cache, the internal LDAP SRV lookup succeeded. However, t
 
 I forced domain controller rediscovery with `nltest`, restarted the Netlogon service, and repeated `Test-ComputerSecureChannel -Verbose`. The result returned `True`.
 
-![Rediscover the domain controller](screenshots/13-domain-controller-rediscovery-and-secure-channel-verified.png)
+![Rediscover the domain controller](/13-domain-controller-rediscovery-and-secure-channel-verified.png)
 
 ---
 
@@ -144,7 +144,7 @@ I forced domain controller rediscovery with `nltest`, restarted the Netlogon ser
 
 I checked the signed-in user, internal DNS resolution and SMB connectivity by hostname, then opened the Finance share in File Explorer.
 
-![Verify Finance share access](screenshots/14-finance-share-access-restored.png)
+![Verify Finance share access](/14-finance-share-access-restored.png)
 
 ---
 
@@ -152,7 +152,7 @@ I checked the signed-in user, internal DNS resolution and SMB connectivity by ho
 
 I opened the Finance test document successfully, confirming read access from the client after remediation. This test does not establish write permissions.
 
-![Verify document access](screenshots/15-finance-document-opened-successfully.png)
+![Verify document access](/15-finance-document-opened-successfully.png)
 
 ---
 
